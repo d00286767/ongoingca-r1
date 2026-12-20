@@ -284,6 +284,9 @@ class Attendee:
                         print("Invalid email")
                         self.valid = False
         return None
+
+    def __repr__(self) -> str:
+        return f"Attendee(name={self.name}, email={self.email})"
     
     def __str__(self) -> str:
         """
