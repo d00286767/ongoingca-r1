@@ -259,13 +259,13 @@ class Attendee:
 
     def verify_email(self,check_email: str | None)->None:
         """
-               This function will take in an email .
-
-               Args:
-                   check_email (str) - verifies the email and check if the email
+               This function will take in an email and check if the email
                    has the correct length, no symbols that are in the list, the email
                    should contain at least a . and only one @, the email is in lowercase,
-                   and there should be text after the final . of the email..
+                   and there should be text after the final . of the email.
+
+               Args:
+                   check_email (str) - verifies the email.
 
                Returns:
                    None
@@ -286,6 +286,7 @@ class Attendee:
         return None
 
     def __repr__(self) -> str:
+
         return f"Attendee(name={self.name}, email={self.email})"
     
     def __str__(self) -> str:
