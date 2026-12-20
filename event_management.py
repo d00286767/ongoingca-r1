@@ -259,6 +259,18 @@ class Attendee:
         return False
 
     def verify_email(self,check_email: str | None)->None:
+        """
+               This function will take in an email .
+
+               Args:
+                   check_email (str) - verifies the email and check if the email
+                   has the correct length, no symbols that are in the list, the email
+                   should contain at least a . and only one @, the email is in lowercase,
+                   and there should be text after the final . of the email..
+
+               Returns:
+                   None
+        """
         if check_email is not None:
             check_1 = check_email.count("@")
             check_2 = check_email.count(".")
