@@ -251,27 +251,12 @@ class Attendee:
             True - If it passes the checks
             False - If it fails the checks
         """
-        #Checks if there are any invalid symbols in the email.
-        for part in new_email:
-            if part in Attendee.symbols:
-                return False
-        look_1:int=new_email.count("@")
-        look_2:int=new_email.count(".")
-        if len(new_email)>=8 and len(new_email)<=50 and look_1==1 and look_2>=1 and new_email.islower():
-            #Splits the email to check if there is text after the final .
-            section:list[str]=new_email.split(".")
-            #Splits the email to check if there is text after the @.
-            after:list[str]=new_email.split("@")
-            #Counts the number of items in the list
-            end:int =len(section)
-            #IT checks if there is text after the last . and after the @ there is text
-            if section[end-1].isalnum() and len(after[1])>0:
-                self.email=new_email
-                return True
-            else:
-                return False
-        else:
-            return False
+        self.verify_email(new_email)
+
+        if self.valid:
+            self.email=new_email
+            return True
+        return False
 
     def verify_email(self,check_email: str | None)->None:
         if check_email is not None:
