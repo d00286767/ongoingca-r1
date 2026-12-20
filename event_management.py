@@ -286,7 +286,14 @@ class Attendee:
         return None
 
     def __repr__(self) -> str:
+        """
+              This function will return a string that contains developer
+              information of the Attendee.
 
+              Returns:
+                  A string that contains the Attendee's name and Attendee's email
+                  in an Attendee object format.
+        """
         return f"Attendee(name={self.name}, email={self.email})"
     
     def __str__(self) -> str:
