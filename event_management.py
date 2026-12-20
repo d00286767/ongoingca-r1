@@ -239,10 +239,9 @@ class Attendee:
     
     def update_email(self,new_email:str)->bool:
         """
-        This function will take in the new email and check if the email
-        has the correct length, no symbols that are in the list, the email
-        should contain at least a . and only one @, the email is in lowercase,
-        and there should be text after the final . of the email. 
+        This function will take in the new email and use the
+        verify_email function to check if the email is valid
+        to change.
 
         Args:
             new_email (str) - New email to be added.
