@@ -207,7 +207,6 @@ class Event:
 
 class Attendee:
     counter:int=0
-    valid:bool=False
 
     symbols:list[str]=["!",",","£","$","%","^","&","*","(",")","_","-","+","=","]","[","{","}",":",";","/","?","<",">","|","¬","``"]
     def __init__(self,name: str, email:str | None) ->None:
@@ -223,32 +222,16 @@ class Attendee:
         Returns:
             None
         """
+        self.valid= False
         Attendee.counter+=1
 
         self.__attendee_id=Attendee.counter
         self.name=name
 
-        if email is not None:
-            # Counts how many @ and . are in email.
-            check_1:int=email.count("@")
-            check_2:int=email.count(".")
-            #If the length is bigger or equal to 8 and less than or equal to 50 and there is only one @ and one or more . and the email is in lowercase, this will run.
-            if len(email)>=8 and len(email)<=50 and check_1==1 and check_2>=1 and email.islower():
-                # Splits the email to check if there is text after the final .
-                portion:list[str]=email.split(".")
-                # Splits the email to check if there is text after the @.
-                section:list[str]=email.split("@")
-                last:int=len(portion)
-                if portion[last-1].isalnum() and len(section[1])>0:
-                    Attendee.valid=True
-                for x in email:
-                    #Checks if there are any symbols in the email.
-                    if x in Attendee.symbols:
-                        print("Invalid email")
-                        Attendee.valid=False
+        self.verify_email(email)
 
         #If valid is set to true, the email is stored.
-        if Attendee.valid:
+        if self.valid:
             self.email=email
         #IF valid is set to false, the email is not stored and is set to none.
         else:
@@ -289,6 +272,22 @@ class Attendee:
                 return False
         else:
             return False
+
+    def verify_email(self,check_email: str | None)->None:
+        if check_email is not None:
+            check_1 = check_email.count("@")
+            check_2 = check_email.count(".")
+            if len(check_email) >= 8 and len(check_email) <= 50 and check_1 == 1 and check_2 >= 1 and check_email.islower():
+                portion = check_email.split(".")
+                section = check_email.split("@")
+                last = len(portion)
+                if portion[last - 1].isalnum() and len(section[1]) > 0:
+                    self.valid = True
+                for x in check_email:
+                    if x in Attendee.symbols:
+                        print("Invalid email")
+                        self.valid = False
+        return None
     
     def __str__(self) -> str:
         """
