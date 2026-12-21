@@ -471,7 +471,8 @@ class Booking:
         """
         return f"Booking(attendee= {self.attendee}, event={self.event}, book_date{self.book_date}, cancelled={self.cancelled})"
 
-
+    def __hash__(self) -> int:
+        return hash(self.__book_id)
 
         
 
