@@ -472,6 +472,12 @@ class Booking:
         return f"Booking(attendee= {self.attendee}, event={self.event}, book_date{self.book_date}, cancelled={self.cancelled})"
 
     def __hash__(self) -> int:
+        """
+            This function generate a hash using the Booking ID.
+
+            Returns:
+                A hash value given to the Booking ID.
+        """
         return hash(self.__book_id)
 
         
