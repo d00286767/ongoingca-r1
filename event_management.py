@@ -500,6 +500,20 @@ class Booking:
             return False
         return True
 
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return (f"{self.attendee.name} has a booking"
+                        f"at {self.event.venue} is a  {self.event.event_type} "
+                        f"at {self.event.date}.")
+            case "current":
+                return (f"Name: {self.attendee.name}"
+                        f"Venue: {self.event.venue}"
+                        f"Cancelled: {self.cancelled}"
+                        f"Date: {self.event.date}")
+            case _:
+                return str(self)
+
 
 
 
