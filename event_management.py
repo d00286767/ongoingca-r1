@@ -328,6 +328,11 @@ class Attendee:
             return False
         return True
 
+    def __hash__(self) -> int:
+        return hash(self.__attendee_id)
+
+
+
         
 class Booking:
     book_count: int= 0
