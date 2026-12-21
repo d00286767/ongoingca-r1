@@ -309,6 +309,16 @@ class Attendee:
         return (f"Name: {self.name}\n "
                 f"Email: {self.email}")
 
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return f"{self.name} email is {self.email}."
+            case "file":
+                return f"{self.name}%%{self.email}"
+            case _:
+                return str(self)
+
+
     def __eq__(self, other: object) -> bool | NotImplementedType:
         """
               This function check if the two Attendee object matches,
