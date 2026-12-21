@@ -312,7 +312,8 @@ class Attendee:
     def __eq__(self, other: object) -> bool | NotImplementedType:
         """
               This function check if the two Attendee object matches,
-              by
+              by checking if the object is an Attendee object and if
+              the Attendee IDs matches.
 
               Args:
                   other (object) - The Attendee object to check if it matches.
