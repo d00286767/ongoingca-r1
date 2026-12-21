@@ -364,7 +364,7 @@ class Attendee:
         
 class Booking:
     book_count: int= 0
-    def __init__(self,attendee: Attendee | None, event: Event | None, book_date:Date, cancelled: bool) -> None:
+    def __init__(self,attendee_list: list[object] | None, event: Event | None, book_date:Date, cancelled: bool) -> None:
         """
                 This function will take in the attendee, event,
                 booking date and cancelled.It will do checks on the booking date to check if the
@@ -385,20 +385,18 @@ class Booking:
         self.__book_id=Booking.book_count
         self.cancelled=cancelled
 
-        # The current date is stored.
         current: Date=Date.today()
 
-        #If the current date is later than the booking date, the book date variable stores the booking date.
         if current>book_date:
             self.book_date=book_date
-        #If the current date is older than the booking date, the book date variable stores none.
+
         else:
             self.book_date=None
 
-        if attendee is not None:
-            self.attendee=attendee
+        if attendee_list is not None:
+            self.attendee_list=attendee_list
         else:
-            self.attendee=None
+            self.attendee_list=None
 
         if event is not None:
             self.event=event
