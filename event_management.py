@@ -481,6 +481,19 @@ class Booking:
         return hash(self.__book_id)
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
+        """
+                      This function check if the two Booking object matches,
+                      by checking if the object is a Booking object and if
+                      the Booking IDs matches.
+
+                      Args:
+                          other (object) - The Booking object to check if it matches.
+
+                      Returns:
+                          NotImplemented if the other object is not a Booking object.
+                          False if both of the Booking IDs does not match.
+                          True if both of the Booking IDs does match.
+        """
         if not isinstance(other, Booking):
             return NotImplemented
         if self.__book_id!=other.__book_id:
