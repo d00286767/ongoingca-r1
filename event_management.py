@@ -460,6 +460,9 @@ class Booking:
                 f"Event: {self.event}"
                 " ")
 
+    def __repr__(self) -> str:
+        return f"Booking(attendee= {self.attendee}, event={self.event}, book_date{self.book_date}, cancelled={self.cancelled})"
+
 
 
         
