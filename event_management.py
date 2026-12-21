@@ -373,7 +373,7 @@ class Booking:
                 a unique id.
 
                 Args:
-                    attendee (Attendee | None) = Stores the Attendee Object
+                    attendee_list (list[object] | None) = Stores the list of Attendee objects
                     event (Event | None) = Stores the Event Object
                     book_date (Date) = Stores the booking date
                     cancelled (bool) = Stores a boolean.
