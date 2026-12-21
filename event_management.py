@@ -329,6 +329,12 @@ class Attendee:
         return True
 
     def __hash__(self) -> int:
+        """
+              This function generate a hash using the Attendee ID.
+
+              Returns:
+                  A hash value given to the Attendee ID.
+        """
         return hash(self.__attendee_id)
 
 
