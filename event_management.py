@@ -310,6 +310,17 @@ class Attendee:
                 f"Email: {self.email}")
 
     def __format__(self, format_spec: str) -> str:
+        """
+               This function will return a string depending on
+               the value stored in format spec chosen by the user.
+
+               Args:
+                   format_spec (str) - chooses which format returns
+                   based on the user input.
+
+               Returns:
+                   A string format based on the users input.
+        """
         match format_spec.lower():
             case "basic":
                 return f"{self.name} email is {self.email}."
