@@ -1,5 +1,7 @@
 
 from datetime import date as Date, time
+from types import NotImplementedType
+
 
 class Venue:
     def __init__(self,Venue_id:int,name:str,Capacity:int):
@@ -307,10 +309,13 @@ class Attendee:
         return (f"Name: {self.name}\n "
                 f"Email: {self.email}")
 
-
-
-
-
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+        if not isinstance(other, Attendee):
+            return NotImplemented
+        if self.__attendee_id!=other.__attendee_id:
+            return False
+        return True
+    
         
 class Booking:
     book_count: int= 0
