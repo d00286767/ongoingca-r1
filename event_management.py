@@ -480,7 +480,12 @@ class Booking:
         """
         return hash(self.__book_id)
 
-        
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+        if not isinstance(other, Booking):
+            return NotImplemented
+        if self.__book_id!=other.__book_id:
+            return False
+        return True
 
 
 
