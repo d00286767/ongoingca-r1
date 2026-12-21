@@ -310,12 +310,24 @@ class Attendee:
                 f"Email: {self.email}")
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
+        """
+              This function check if the two Attendee object matches,
+              by
+
+              Args:
+                  other (object) - The Attendee object to check if it matches.
+
+              Returns:
+                  NotImplemented if the other object is not an Attendee object.
+                  False if both of the Attendee IDs does not match.
+                  True if both of the Attendee IDs does match.
+        """
         if not isinstance(other, Attendee):
             return NotImplemented
         if self.__attendee_id!=other.__attendee_id:
             return False
         return True
-    
+
         
 class Booking:
     book_count: int= 0
