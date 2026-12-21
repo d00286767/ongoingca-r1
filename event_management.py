@@ -461,6 +461,14 @@ class Booking:
                 " ")
 
     def __repr__(self) -> str:
+        """
+                     This function will return a string that contains developer
+                     information of the Booking object.
+
+                     Returns:
+                         A string that contains the Attendee object, Event object,
+                         book_date and cancelled in a Booking object format.
+        """
         return f"Booking(attendee= {self.attendee}, event={self.event}, book_date{self.book_date}, cancelled={self.cancelled})"
 
 
