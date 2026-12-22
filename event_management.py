@@ -403,7 +403,7 @@ class Booking:
         else:
             self.event=None
 
-    def change_attendee(self,person: Attendee | None)-> bool:
+    def change_attendee(self,person: Attendee | None, rep_person: Attendee | None)-> bool | NotImplementedType:
         """
            This function will change the attendee on the booking
            and return a bool.
@@ -415,10 +415,16 @@ class Booking:
                stored in the attendee variable will store the person
                variable.
         """
-        if person is not None:
-            self.attendee=person
-            return True
-        return False
+        if rep_person not in self.attendee_list:
+            return False
+
+        if not isinstance(person, Attendee):
+            return NotImplemented
+
+        pos=self.attendee_list.index(rep_person)
+        self.attendee_list[pos]=person
+        return True
+
 
     def cancel_booking(self)->bool:
         """
