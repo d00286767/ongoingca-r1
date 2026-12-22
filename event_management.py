@@ -430,6 +430,16 @@ class Booking:
 
 
     def get_contact_info(self, person: Attendee | None) -> str | None:
+        """
+                   This function will return the Attendee's email, by checking if
+                   the attendee is in the list.
+
+                   Args:
+                       person (Attendee | None) = Attendee object will be used to display email.
+
+                   Returns:
+                       The Attendee's email or None if the Attendee is not on the list.
+        """
         if person in self.attendee_list:
             return person.email
         return None
