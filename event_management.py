@@ -405,15 +405,18 @@ class Booking:
 
     def change_attendee(self,person: Attendee | None, rep_person: Attendee | None)-> bool | NotImplementedType:
         """
-           This function will change the attendee on the booking
-           and return a bool.
+           This function will change the attendee on the attendee list,
+           by checking if the new attendee is an attendee object, and it
+           is not in the attendee list.
 
            Args:
-               person (Attendee | None) = Stores the attendee object.
+               person (Attendee | None) = Stores the attendee object that will replace.
+               rep_person (Attendee | None) = Stores the attendee object that's being replaced.
+
            Returns:
-               True or false and if the object is not none, the value
-               stored in the attendee variable will store the person
-               variable.
+               False if the attendee being replaced is not part of the booking.
+               NotImplemented if the new attendee is not a valid Attendee object.
+               True if the attendee is replaced.
         """
         if rep_person not in self.attendee_list:
             return False
