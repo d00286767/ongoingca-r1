@@ -364,7 +364,7 @@ class Attendee:
         
 class Booking:
     book_count: int= 0
-    def __init__(self,attendee_list: list[object] | None, event: Event | None, book_date:Date, cancelled: bool) -> None:
+    def __init__(self,attendee_list: list[Attendee] | None, event: Event | None, book_date:Date, cancelled: bool) -> None:
         """
                 This function will take in the attendee, event,
                 booking date and cancelled.It will do checks on the booking date to check if the
@@ -427,6 +427,13 @@ class Booking:
         pos=self.attendee_list.index(rep_person)
         self.attendee_list[pos]=person
         return True
+
+
+    def get_contact_info(self, person: Attendee | None) -> str | None:
+        if person in self.attendee_list:
+            return person.email
+        return None
+
 
 
     def cancel_booking(self)->bool:
