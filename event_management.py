@@ -403,7 +403,7 @@ class Booking:
         else:
             self.event=None
 
-    def change_attendee(self,person: Attendee | None, rep_person: Attendee | None)-> bool | NotImplementedType:
+    def change_attendee(self,new_person: Attendee | None, rep_person: Attendee | None)-> bool | NotImplementedType:
         """
            This function will change the attendee on the attendee list,
            by checking if the new attendee is an attendee object, and it
@@ -421,11 +421,11 @@ class Booking:
         if rep_person not in self.attendee_list:
             return False
 
-        if not isinstance(person, Attendee):
+        if not isinstance(new_person, Attendee):
             return NotImplemented
 
         pos=self.attendee_list.index(rep_person)
-        self.attendee_list[pos]=person
+        self.attendee_list[pos]=new_person
         return True
 
 
@@ -550,11 +550,17 @@ class Booking:
                 return str(self)
 
 
+person_1=Attendee("Gian", "d00288733@student.dkit.ie")
+person_2=Attendee("Tom","Tommy@gmail.com")
+venue_1=Venue(1, "Dkit", 100)
+event_1=Event(1,"Conference","conference",Date(2027,8,26),time(10,0),100,venue_1,False,50.0)
+group=[person_1]
+booking_1=Booking(group,event_1,Date(2026,5,4),False)
 
-
-
-
-
+res=booking_1.change_attendee(person_2, person_1)
+print(res)
+answer=booking_1.get_contact_info(person_1)
+print(answer)
 
 
 
