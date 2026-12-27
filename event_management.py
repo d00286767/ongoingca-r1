@@ -624,6 +624,10 @@ class VipAttendee(Attendee):
         self.priority_access=False
         return False
 
+    def grant_lounge_access(self) -> bool:
+        self.lounge_access = True
+        return True
+
 person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 person_2=Attendee("Tom","Tommy@gmail.com")
 venue_1=Venue(1, "Dkit", 100)
