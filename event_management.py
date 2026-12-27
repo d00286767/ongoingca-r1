@@ -552,6 +552,22 @@ class Booking:
 class VipAttendee(Attendee):
     allowed_levels=[1,2,3,4]
     def __init__(self,name: str, email:str | None,access_level: int, priority_access: bool, lounge_access: bool)->None:
+        """
+                This function will take in the name, email, access level, priority access
+                and lounge access.The super class is called to create the Attendee object
+                using the name and email.The access level is checked if the value is valid
+                in the list and if the priority access and lounge access values are boolean
+
+                Args:
+                   name (str): Attendee's name.
+                   email (str | None): Attendee's email.
+                   access_level (int): Attendee's access number level.
+                   priority_access (bool): Does the Attendee have priority access.
+                   lounge_access (bool): Does the Attendee have lounge access.
+
+                Returns:
+                    None
+        """
         super().__init__(name,email)
 
         if access_level in VipAttendee.allowed_levels:
