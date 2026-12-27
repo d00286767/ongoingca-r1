@@ -550,7 +550,24 @@ class Booking:
                 return str(self)
 
 class VipAttendee(Attendee):
-    pass
+    allowed_levels=[1,2,3,4]
+    def __init__(self,name: str, email:str | None,access_level: int, priority_access: bool, lounge_access: bool)->None:
+        super().__init__(name,email)
+
+        if access_level in VipAttendee.allowed_levels:
+            self.access_level=access_level
+        else:
+            self.access_level=1
+
+        if priority_access is bool:
+            self.priority_access=priority_access
+        else:
+            self.priority_access=False
+
+        if lounge_access is bool:
+            self.lounge_access=lounge_access
+        else:
+            self.lounge_access=False
 
 
 person_1=Attendee("Gian", "d00288733@student.dkit.ie")
