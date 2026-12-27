@@ -549,6 +549,9 @@ class Booking:
             case _:
                 return str(self)
 
+class VipAttendee(Attendee):
+    pass
+
 
 person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 person_2=Attendee("Tom","Tommy@gmail.com")
