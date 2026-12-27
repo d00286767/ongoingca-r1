@@ -605,6 +605,12 @@ class VipAttendee(Attendee):
         return False
 
     def grant_priority_access(self)->bool:
+        """
+            This function will change the priority_access to True.
+
+            Returns:
+                    The VipAttendee's priority access is set to True.
+        """
         self.priority_access=True
         return True
 
