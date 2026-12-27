@@ -625,6 +625,12 @@ class VipAttendee(Attendee):
         return False
 
     def grant_lounge_access(self) -> bool:
+        """
+                   This function will change the lounge_access to True.
+
+                   Returns:
+                           The VipAttendee's lounge access is set to True.
+        """
         self.lounge_access = True
         return True
 
