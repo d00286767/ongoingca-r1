@@ -635,6 +635,12 @@ class VipAttendee(Attendee):
         return True
 
     def revoke_lounge_access(self) -> bool:
+        """
+            This function will change the lounge_access to False.
+
+            Returns:
+                    The VipAttendee's lounge_access is set to False.
+        """
         self.lounge_access = False
         return False
 
