@@ -609,7 +609,7 @@ class VipAttendee(Attendee):
             This function will change the priority_access to True.
 
             Returns:
-                    The VipAttendee's priority access is set to True.
+                    The VipAttendee's priority_access is set to True.
         """
         self.priority_access=True
         return True
@@ -619,7 +619,7 @@ class VipAttendee(Attendee):
             This function will change the priority_access to False.
 
             Returns:
-                    The VipAttendee's priority access is set to False.
+                    The VipAttendee's priority_access is set to False.
         """
         self.priority_access=False
         return False
@@ -629,7 +629,7 @@ class VipAttendee(Attendee):
                    This function will change the lounge_access to True.
 
                    Returns:
-                           The VipAttendee's lounge access is set to True.
+                           The VipAttendee's lounge_access is set to True.
         """
         self.lounge_access = True
         return True
