@@ -586,6 +586,19 @@ class VipAttendee(Attendee):
             self.lounge_access=False
 
     def change_access_level(self, value: int)->bool:
+        """
+                This function will change the VipAttendee's
+                access level if the new value is in the list and
+                return True, if the value is not in the list,
+                it will return False.
+
+                Args:
+                    value (int) - the access level value to be changed.
+
+                Returns:
+                        True if the access level value is changed.
+                        False if the access level value is not changed.
+        """
         if value in VipAttendee.allowed_levels:
             self.access_level=value
             return True
