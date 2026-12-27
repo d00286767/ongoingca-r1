@@ -585,6 +585,11 @@ class VipAttendee(Attendee):
         else:
             self.lounge_access=False
 
+    def change_access_level(self, value: int)->bool:
+        if value in VipAttendee.allowed_levels:
+            self.access_level=value
+            return True
+        return False
 
 person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 person_2=Attendee("Tom","Tommy@gmail.com")
