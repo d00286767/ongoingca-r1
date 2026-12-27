@@ -410,7 +410,7 @@ class Booking:
            is not in the attendee list.
 
            Args:
-               person (Attendee | None) = Stores the attendee object that will replace.
+               new_person (Attendee | None) = Stores the attendee object that will replace.
                rep_person (Attendee | None) = Stores the attendee object that's being replaced.
 
            Returns:
