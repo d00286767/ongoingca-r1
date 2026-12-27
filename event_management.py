@@ -634,6 +634,10 @@ class VipAttendee(Attendee):
         self.lounge_access = True
         return True
 
+    def revoke_lounge_access(self) -> bool:
+        self.lounge_access = False
+        return False
+
 person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 person_2=Attendee("Tom","Tommy@gmail.com")
 venue_1=Venue(1, "Dkit", 100)
