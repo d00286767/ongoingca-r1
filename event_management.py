@@ -396,6 +396,9 @@ class concert(Event):
                 return False
             return True
 
+        def calc_finish_time(self) -> int:
+            return self.start_time.hour + self.performance_duration
+
         
             
            
