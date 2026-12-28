@@ -376,6 +376,16 @@ class concert(Event):
             self.performance_duration=None
 
         def change_age_restriction(self,new_age:int)->bool:
+            """
+            This function will change the age restriction of the concert if the new age is greater than or
+            equal to 0 and greater than or equal to the current age restriction. If the new age is valid, it will update the age restriction and return True. Otherwise, it will return False.
+            
+            Args:
+                new_age (int): New age restriction for the concert.
+            Returns:
+                bool: True if the age restriction was changed, False otherwise.
+            
+            """
             if new_age>=0 and new_age>=self.age_restriction:
                 self.age_restriction=new_age
                 return True
