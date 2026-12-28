@@ -360,6 +360,15 @@ class concert(Event):
                 return True
             return False
 
+        def __str__(self) -> str:
+            return (f"Concert Information\n"
+                    f"Artist Name: {self._artist_name}\n"
+                    f"Music Genre: {self._music_genre}\n"
+                    f"Age Restriction: {self.age_restriction}\n"
+                    f"Performance Duration: {self.performance_duration}\n"
+                    f"{super().__str__()}")
+        
+
 
 
 class Attendee:
