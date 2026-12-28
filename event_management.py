@@ -559,6 +559,15 @@ class conference(Event):
                 f"keynote_speaker_name={self.keynote_speaker_name}, {super().__repr__()})")
     
     def __format__(self, format_spec: str) -> str:
+        """
+        This function will return a string depending on the format specification.
+
+        Args:
+            format_spec (str): The format specification.
+        
+        Returns:
+            A string format based on the format specification.
+        """
         match format_spec.lower():
             case "basic":
                 return (f"{self._conference_type} conference with {self.number_of_sessions} sessions and keynote speaker {self.keynote_speaker_name} at {self.venue} on {self.date}.")
