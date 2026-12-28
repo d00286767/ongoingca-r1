@@ -195,6 +195,14 @@ class Event:
                 f"Ticket Price: {self.ticketprice}\n")
 
     def __repr__(self) -> str:
+        """
+        This function will return a string that contains developer
+        information of the Event object.
+
+
+        Returns:
+            A string that contains the Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice in an Event object format.
+        """
         return ("Event(event_id={self._Event_id}, title={self.title}, date={self.date}, "
                 "start_time={self.start_time}, capacity={self._capacity}, venue={self.venue}, cancelled={self.cancelled}, ticketprice={self.ticketprice})")
 
