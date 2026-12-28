@@ -1109,6 +1109,19 @@ class VipAttendee(Attendee):
 
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
+        """
+            This function check if the two VipAttendee object matches,
+            by checking if the object is a VipAttendee object and if
+            the Attendee IDs matches.
+
+            Args:
+                other (object) - The Vip Attendee object to check if it matches.
+
+            Returns:
+                    NotImplemented if the other object is not a VipAttendee object.
+                    False if both of the Attendee IDs does not match.
+                    True if both of the Attendee IDs does match.
+        """
         if not isinstance(other, VipAttendee):
             return NotImplemented
         if super().__eq__(other):
