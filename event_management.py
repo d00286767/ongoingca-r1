@@ -535,6 +535,12 @@ class conference(Event):
             self.keynote_speaker_name=None
            
     def __str__(self) -> str:
+        """
+        This function will return a string containing the Conference Information.
+
+        Returns:
+            A string containing the Conference Information.
+        """
         return (f"Conference Information\n"
                 f"Conference Type: {self._conference_type}\n"
                 f"Number of Sessions: {self.number_of_sessions}\n"
