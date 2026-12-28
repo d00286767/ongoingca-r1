@@ -1060,6 +1060,13 @@ class VipAttendee(Attendee):
         return False
 
     def __str__(self)->str:
+        """
+            This function will return a string that contains
+            the Vip Attendee's information.
+
+            Returns:
+                    It returns a string containing the Vip Attendee's Information.
+        """
         return (f"{super().__eq__()}\n"
                 f"access level: {self.access_level}\n"
                 f"priority level: {self.priority_access}"
