@@ -1072,6 +1072,10 @@ class VipAttendee(Attendee):
                 f"priority level: {self.priority_access}"
                 f"lounge access: {self.lounge_access}")
 
+    def __rep__(self):
+        return f"VipAttendee(name={self.name}, email={self.email}, access level={self.access_level}, priority access={self.priority_access}, lounge access={self.lounge_access})"
+
+
 
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 # person_2=Attendee("Tom","Tommy@gmail.com")
