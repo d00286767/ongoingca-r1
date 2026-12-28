@@ -320,6 +320,33 @@ class Event:
 
 class concert(Event):
     def __init__(self,artist_name: str,music_genre:str,age_restriction:int,performance_duration:int,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+        """
+        This function will take in the artist_name, music_genre, age_restriction,
+        performance_duration, Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
+        It will check if the age_restriction is greater than or equal to 0 and
+        if the performance_duration is greater than 0. If any of these checks fail, the corresponding attribute will be set to None.
+        
+        
+        Args:
+            artist_name (str): Concert's artist name.
+            music_genre (str): Concert's music genre.
+            age_restriction (int): Concert's age restriction.
+            performance_duration (int): Concert's performance duration.
+            Event_id (int): Event's unique id.
+            title (str): Event's title.
+            date (Date): Event's date.
+            start_time (Time): Event's start time.
+            capacity (int): Maximum number of attendees.
+            venue (Venue): Event's venue.
+            cancelled (bool): Whether the event is cancelled.
+            ticketprice (float): Price of each ticket.
+            
+            
+            
+        Returns:
+            None
+        """
+        
         super().__init__(Event_id, title, date, start_time, capacity, venue, cancelled, ticketprice)
 
         if artist_name is not None:
