@@ -319,9 +319,34 @@ class Event:
         return hash(self._Event_id)
 
 class concert(Event):
-    pass        
+    def __init__(self,artist_name: str,music_genre:str,age_restriction:int,performance_duration:int,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+        super().__init__(Event_id, title, date, start_time, capacity, venue, cancelled, ticketprice)
 
+        if artist_name is not None:
+            self._artist_name=artist_name
+        else:
+            self._artist_name=None
 
+        if music_genre is not None:
+            self._music_genre=music_genre
+        else:
+            self._music_genre=None
+
+        if age_restriction is not None:
+            if age_restriction>=0:
+                self.age_restriction=age_restriction
+            else:
+                self.age_restriction=None
+        else:
+            self.age_restriction=None
+
+        if performance_duration is not None:
+            if performance_duration>0:
+                self.performance_duration=performance_duration
+            else:
+                self.performance_duration=None
+        else:
+            self.performance_duration=None
 
 
 
