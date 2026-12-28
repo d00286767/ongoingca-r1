@@ -492,6 +492,28 @@ class concert(Event):
         
 class conference(Event):
     def __init__(self,conference_type:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+        """
+        This function will take in the conference_type, number_of_sessions, keynote_speaker_name, catering_included, Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
+        It will check if the number_of_sessions is greater than or equal to 0. If this check fails, the corresponding attribute will be set to None.
+
+
+        Args:
+            conference_type (str): Conference's type.
+            number_of_sessions (int): Conference's number of sessions.
+            keynote_speaker_name (str): Conference's keynote speaker name.
+            catering_included (bool): Whether catering is included.
+            Event_id (int): Event's unique id.
+            title (str): Event's title.
+            date (Date): Event's date.
+            start_time (Time): Event's start time.
+            capacity (int): Maximum number of attendees.
+            venue (Venue): Event's venue.
+            cancelled (bool): Whether the event is cancelled.
+            ticketprice (float): Price of each ticket.
+
+        Returns:
+            None
+        """
         super().__init__(Event_id, title, date, start_time, capacity, venue, cancelled, ticketprice)  
 
         if conference_type is not None:
