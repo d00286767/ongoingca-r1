@@ -392,6 +392,15 @@ class concert(Event):
             return False
         
         def change_performance_duration(self,new_duration:int)->bool:
+            """
+            This function will change the performance duration of the concert if the new duration is greater than 0. If the new duration is valid, it will update the performance duration and return True. Otherwise, it will return False.
+
+            Args:
+                new_duration (int): New performance duration for the concert.
+
+            Returns:
+                bool: True if the performance duration was changed, False otherwise.
+            """
             if new_duration>0:
                 self.performance_duration=new_duration
                 return True
