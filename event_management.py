@@ -63,6 +63,8 @@ class Venue:
                 f"VenueID: {self._Venue_id}\n"
                 f"Name: {self.name}\n"
                 f"Capacity: {self._Capacity}")
+    def __repr__(self) -> str:
+        return ("Venue(Venue_id={self._Venue_id}, name={self.name}, Capacity={self._Capacity})")
 
 
 class Event:
