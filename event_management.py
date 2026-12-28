@@ -1059,6 +1059,13 @@ class VipAttendee(Attendee):
         self.lounge_access = False
         return False
 
+    def __str__(self)->str:
+        return (f"{super().__eq__()}\n"
+                f"access level: {self.access_level}\n"
+                f"priority level: {self.priority_access}"
+                f"lounge access: {self.lounge_access}")
+
+
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 # person_2=Attendee("Tom","Tommy@gmail.com")
 # venue_1=Venue(1, "Dkit", 100)
