@@ -163,6 +163,12 @@ class Event:
         return True
 
     def calc_finish_time(self):
+        """
+        This function will calculate the finish time of the event by adding 2 hours to the start time.
+
+        Returns:
+            The finish time of the event as an integer representing the hour.
+        """
         return self.start_time.hour + 2
 
 
