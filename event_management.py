@@ -230,6 +230,14 @@ class Event:
                         f"Date: {self.date}")
             case _:
                 return str(self)
+
+        def __eq__(self, other: object) -> bool | NotImplementedType:
+          
+            if not isinstance(other, Event):
+                return NotImplemented
+            if self._Event_id != other._Event_id:
+                return False
+            return True
         
 class Attendee:
     counter:int=0
