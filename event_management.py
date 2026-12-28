@@ -113,7 +113,7 @@ class Venue:
 
         if not isinstance(other, Venue):
             return NotImplemented
-        return self._Venue_id == other._Venue_id
+        return str(self._Venue_id).lower() == str(other._Venue_id).lower()
 
     def __hash__(self) -> int:
         """
@@ -307,9 +307,7 @@ class Event:
         """
         if not isinstance(other, Event):
             return NotImplemented
-        if self._Event_id != other._Event_id:
-            return False
-        return True
+        return str(self._Event_id).lower() == str(other._Event_id).lower()
 
     def __hash__(self) -> int:
         """
