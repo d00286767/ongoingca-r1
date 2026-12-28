@@ -75,6 +75,18 @@ class Venue:
         return ("Venue(Venue_id={self._Venue_id}, name={self.name}, Capacity={self._Capacity})")
 
     def __format__(self, format_spec: str) -> str:
+        """
+        This function will return a string depending on
+        the value stored in format spec chosen by the user.
+
+        Args:
+            format_spec (str) - chooses which format returns
+            based on the user input.
+        
+        Returns:
+            A string format based on the users input.
+        """
+        
         match format_spec.lower():
             case "basic":
                 return (f"{self.name} is a {self._Capacity} capacity venue.")
