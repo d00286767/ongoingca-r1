@@ -230,10 +230,7 @@ class Event:
 
         Returns:
             The finish time of the event as a time object.
-        """
-        if self.date is None:
-            return self.start_time          
-
+        """         
         start = datetime.combine(self.date, self.start_time)
         finish = start + timedelta(hours=2)
         return finish.time()
@@ -492,9 +489,6 @@ class concert(Event):
         Returns:
             The finish time of the concert as a time object.
         """
-        if self.date is None or self.performance_duration is None:
-            return self.start_time
-
         start = datetime.combine(self.date, self.start_time)
         finish = start + timedelta(
             hours=self.performance_duration.hour,
@@ -623,9 +617,6 @@ class conference(Event):
         Returns:
             The finish time of the conference as a time object.
         """
-        if self.date is None:
-            return self.start_time
-
         start = datetime.combine(self.date, self.start_time)
         finish = start + timedelta(hours=1)
         return finish.time()
