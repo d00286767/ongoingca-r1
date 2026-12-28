@@ -319,7 +319,7 @@ class Event:
         return hash(self._Event_id)
 
 class concert(Event):
-    def __init__(self,artist_name: str,music_genre:str,age_restriction:int,performance_duration:int,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+    def __init__(self,artist_name: str,music_genre:str,age_restriction:int,performance_duration:time,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
         """
         This function will take in the artist_name, music_genre, age_restriction,
         performance_duration, Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
@@ -331,7 +331,7 @@ class concert(Event):
             artist_name (str): Concert's artist name.
             music_genre (str): Concert's music genre.
             age_restriction (int): Concert's age restriction.
-            performance_duration (int): Concert's performance duration.
+            performance_duration (time): Concert's performance duration.
             Event_id (int): Event's unique id.
             title (str): Event's title.
             date (Date): Event's date.
@@ -368,14 +368,14 @@ class concert(Event):
             self.age_restriction=None
 
         if performance_duration is not None:
-            if performance_duration>0:
+            if performance_duration>time(0):
                 self.performance_duration=performance_duration
             else:
                 self.performance_duration=None
         else:
             self.performance_duration=None
 
-        def change_age_restriction(self,new_age:int)->bool:
+    def change_age_restriction(self,new_age:int)->bool:
             """
             This function will change the age restriction of the concert if the new age is greater than or
             equal to 0 and greater than or equal to the current age restriction. If the new age is valid, it will update the age restriction and return True. Otherwise, it will return False.
@@ -391,22 +391,22 @@ class concert(Event):
                 return True
             return False
         
-        def change_performance_duration(self,new_duration:int)->bool:
+    def change_performance_duration(self,new_duration:time)->bool:
             """
-            This function will change the performance duration of the concert if the new duration is greater than 0. If the new duration is valid, it will update the performance duration and return True. Otherwise, it will return False.
+            This function will change the performance duration of the concert if the new duration is greater than time(0). If the new duration is valid, it will update the performance duration and return True. Otherwise, it will return False.
 
             Args:
-                new_duration (int): New performance duration for the concert.
+                new_duration (time): New performance duration for the concert.
 
             Returns:
                 bool: True if the performance duration was changed, False otherwise.
             """
-            if new_duration>0:
+            if new_duration>time(0):
                 self.performance_duration=new_duration
                 return True
             return False
 
-        def __str__(self) -> str:
+    def __str__(self) -> str:
             """
             This function will return a string containing the Concert Information.
 
@@ -420,7 +420,7 @@ class concert(Event):
                     f"Performance Duration: {self.performance_duration}\n"
                     f"{super().__str__()}")
         
-        def __repr__(self) -> str:
+    def __repr__(self) -> str:
             """
             This function will return a string that contains developer
             information of the Concert object.
@@ -433,7 +433,7 @@ class concert(Event):
                     f"age_restriction={self.age_restriction}, performance_duration={self.performance_duration}, "
                     f"{super().__repr__()})")
 
-        def __format__(self, format_spec: str) -> str:
+    def __format__(self, format_spec: str) -> str:
             """
             This function will return a string depending on the format specification.
             
@@ -460,7 +460,7 @@ class concert(Event):
  
 
         
-        def __eq__(self, other: object) -> bool | NotImplementedType:
+    def __eq__(self, other: object) -> bool | NotImplementedType:
             """
             This function check if the two Concert object matches,
             by checking if the object is a Concert object and if
@@ -480,14 +480,14 @@ class concert(Event):
                 return False
             return True
 
-        def calc_finish_time(self) -> time:
-            """
+    def calc_finish_time(self) -> time:
+        """
             This function will calculate the finish time of the concert by adding the performance duration to the start time.
 
             Returns:
                 The finish time of the concert as a time object.
-            """
-            return self.start_time + timedelta(hours=self.performance_duration)
+        """
+        return self.start_time + timedelta(hours=self.performance_duration)
 
         
 class conference(Event):
