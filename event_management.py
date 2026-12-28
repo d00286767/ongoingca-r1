@@ -407,6 +407,12 @@ class concert(Event):
             return False
 
         def __str__(self) -> str:
+            """
+            This function will return a string containing the Concert Information.
+
+            Returns:
+                A string containing the Concert Information.
+            """
             return (f"Concert Information\n"
                     f"Artist Name: {self._artist_name}\n"
                     f"Music Genre: {self._music_genre}\n"
