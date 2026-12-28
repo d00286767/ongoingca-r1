@@ -64,7 +64,7 @@ class Venue:
 
 
 class Event:
-    def __init__(self,Event_id:int,title:str,event_type:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+    def __init__(self,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
         """
         This function will take in the Event_id, title, event_type, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
         It will check if the date is in the future and if the event_type is valid and if the capacity is less than or equal to the venue capacity. If any of these checks fail, the corresponding attribute will be set to None.
@@ -73,7 +73,6 @@ class Event:
         Args:
             Event_id (int): Event's unique id.
             title (str): Event's title.
-            event_type (str): Type of the event.
             date (Date): Event's date.
             start_time (Time): Event's start time.
             capacity (int): Maximum number of attendees.
@@ -97,12 +96,6 @@ class Event:
             self.date = date
         else:
             self.date = None
-
-        lis_events = ["workshop","open day","conference","convention"]
-        if event_type in lis_events:
-            self.event_type = event_type
-        else:
-            self.event_type = None
 
         venue_capacity = venue.capacity()
         if venue.valid and venue_capacity is not None and 0 < capacity <= venue_capacity:
@@ -153,23 +146,6 @@ class Event:
             return True
         else:
             return False
-    def change_type(self,new_event_type:str) -> bool:
-        """
-        This function will take in the new event type and check if the new event type is valid. 
-        If it is, it will update the event type of the event and return True. Otherwise, it will return False.
-
-        args:
-            new_event_type (str): New event type for the event.
-        Returns:
-            True - If the new event type is valid.
-            False - If the new event type is not valid.
-        """
-        lis_events = ["workshop","open day","conference","convention"]
-        if new_event_type in lis_events:
-            self.event_type = new_event_type
-            return True
-        else:
-            return False
     def cancel_event(self) -> bool:
         """
         This function will check if the event can be cancelled.
@@ -202,7 +178,6 @@ class Event:
                 f"Date: {self.date}\n"
                 f"Start Time: {self.start_time}\n"
                 f"Venue: {self.venue}\n"
-                f"Event Type: {self.event_type}\n"
                 f"Capacity: {self._capacity}\n"
                 f"Cancelled: {answer}\n"
                 f"Ticket Price: {self.ticketprice}\n")
