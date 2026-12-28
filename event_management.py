@@ -1,8 +1,8 @@
 
 from datetime import date as Date, time, timedelta
-from re import match
+# from re import match
 from types import NotImplementedType
-from unittest import case
+# from unittest import case
 
 
 class Venue:
@@ -128,7 +128,7 @@ class Venue:
 class Event:
     def __init__(self,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
         """
-        This function will take in the Event_id, title, event_type, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
+        This function will take in the Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
         It will check if the date is in the future and if the event_type is valid and if the capacity is less than or equal to the venue capacity. If any of these checks fail, the corresponding attribute will be set to None.
         
         
@@ -1046,17 +1046,17 @@ class VipAttendee(Attendee):
         self.lounge_access = False
         return False
 
-person_1=Attendee("Gian", "d00288733@student.dkit.ie")
-person_2=Attendee("Tom","Tommy@gmail.com")
-venue_1=Venue(1, "Dkit", 100)
-event_1=Event(1,"Conference","conference",Date(2027,8,26),time(10,0),100,venue_1,False,50.0)
-group=[person_1]
-booking_1=Booking(group,event_1,Date(2026,5,4),False)
+# person_1=Attendee("Gian", "d00288733@student.dkit.ie")
+# person_2=Attendee("Tom","Tommy@gmail.com")
+# venue_1=Venue(1, "Dkit", 100)
+# event_1=Event(1,"Conference","conference",Date(2027,8,26),time(10,0),100,venue_1,False,50.0)
+# group=[person_1]
+# booking_1=Booking(group,event_1,Date(2026,5,4),False)
 
-res=booking_1.change_attendee(person_2, person_1)
-print(res)
-answer=booking_1.get_contact_info(person_1)
-print(answer)
+# res=booking_1.change_attendee(person_2, person_1)
+# print(res)
+# answer=booking_1.get_contact_info(person_1)
+# print(answer)
 
 
 
