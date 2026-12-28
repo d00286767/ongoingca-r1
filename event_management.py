@@ -386,7 +386,19 @@ class concert(Event):
                 case _:
                     return __str__(self)
 
+ 
+
         
+        def __eq__(self, other: object) -> bool | NotImplementedType:
+            if not isinstance(other, concert):
+                return NotImplemented
+            if self.event_id.lower() != other.event_id.lower():
+                return False
+            return True
+
+        
+            
+           
         
 
 
