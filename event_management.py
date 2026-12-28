@@ -616,6 +616,13 @@ class conference(Event):
         return True
 
     def calc_finish_time(self) -> time:
+        """
+        This function will calculate the finish time of the conference by adding 1 hour to the start time.
+
+
+        Returns:
+            The finish time of the conference as a time object.
+        """
         if self.date is None:
             return self.start_time
 
