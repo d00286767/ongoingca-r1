@@ -123,3 +123,12 @@ for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, eve
     if isinstance(event, concert) and event.age_restriction < new_age:
         event.change_age_restriction(new_age)
         event.change_performance_duration(time(0, 45))
+
+#calculate the finish time of all concerts and conferences and display them
+for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, event_8, event_9, event_10]:
+    if isinstance(event, concert) or isinstance(event, conference):
+        finish_time = event.calc_finish_time()
+        print(f"The finish time of {event.title} is: {finish_time}")
+
+
+

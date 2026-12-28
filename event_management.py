@@ -1,5 +1,5 @@
 
-from datetime import date as Date, time, timedelta
+from datetime import date as Date, time, timedelta , datetime
 # from re import match
 from types import NotImplementedType
 # from unittest import case
@@ -231,7 +231,12 @@ class Event:
         Returns:
             The finish time of the event as a time object.
         """
-        return self.start_time + timedelta(hours=2)
+        if self.date is None:
+            return self.start_time          
+
+        start = datetime.combine(self.date, self.start_time)
+        finish = start + timedelta(hours=2)
+        return finish.time()
 
 
     
@@ -482,13 +487,24 @@ class concert(Event):
 
     def calc_finish_time(self) -> time:
         """
-            This function will calculate the finish time of the concert by adding the performance duration to the start time.
+        This function will calculate the finish time of the concert by adding the performance duration to the start time.
 
-            Returns:
-                The finish time of the concert as a time object.
+        Returns:
+            The finish time of the concert as a time object.
         """
-        return self.start_time + timedelta(hours=self.performance_duration)
+        if self.date is None or self.performance_duration is None:
+            return self.start_time
 
+        start = datetime.combine(self.date, self.start_time)
+        finish = start + timedelta(
+            hours=self.performance_duration.hour,
+            minutes=self.performance_duration.minute,
+            seconds=self.performance_duration.second
+        )
+        return finish.time()
+
+
+    
         
 class conference(Event):
     def __init__(self,conference_type:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
@@ -600,13 +616,12 @@ class conference(Event):
         return True
 
     def calc_finish_time(self) -> time:
-        """
-        This function will calculate the finish time of the conference by adding 1 hour to the start time.
+        if self.date is None:
+            return self.start_time
 
-        Returns:
-            The finish time of the conference as a time object.
-        """
-        return self.start_time + timedelta(hours=1)
+        start = datetime.combine(self.date, self.start_time)
+        finish = start + timedelta(hours=1)
+        return finish.time()
 
 
 class Attendee:
