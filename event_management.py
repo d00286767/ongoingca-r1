@@ -535,7 +535,12 @@ class conference(Event):
             case _:
                 return  str(self)
 
-   
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+           if not isinstance(other, conference):
+               return NotImplemented
+           if self.event_id.lower() != other.event_id.lower():
+               return False
+           return True
 
 
 class Attendee:
