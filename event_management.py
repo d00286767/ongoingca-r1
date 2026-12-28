@@ -490,7 +490,27 @@ class concert(Event):
             return self.start_time.hour + self.performance_duration
 
         
-            
+class conference(Event):
+    def __init__(self,conference_type:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+        super().__init__(Event_id, title, date, start_time, capacity, venue, cancelled, ticketprice)  
+
+        if conference_type is not None:
+            self._conference_type=conference_type
+        else:
+            self._conference_type=None
+
+        if number_of_sessions is not None:
+            if number_of_sessions>=0:
+                self.number_of_sessions=number_of_sessions
+            else:
+                self.number_of_sessions=None
+        else:
+            self.number_of_sessions=None
+
+        if keynote_speaker_name is not None:
+            self.keynote_speaker_name=keynote_speaker_name
+        else:
+            self.keynote_speaker_name=None
            
         
 
