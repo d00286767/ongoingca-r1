@@ -461,6 +461,19 @@ class concert(Event):
 
         
         def __eq__(self, other: object) -> bool | NotImplementedType:
+            """
+            This function check if the two Concert object matches,
+            by checking if the object is a Concert object and if
+            the Event IDs matches.
+
+            Args:
+                other (object) - The Concert object to check if it matches.
+            
+            Returns:
+                NotImplemented if the other object is not a Concert object.
+                False if both of the Event IDs does not match.
+                True if both of the Event IDs does match.
+            """
             if not isinstance(other, concert):
                 return NotImplemented
             if self.event_id.lower() != other.event_id.lower():
