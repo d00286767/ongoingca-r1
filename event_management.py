@@ -232,7 +232,19 @@ class Event:
                 return str(self)
 
         def __eq__(self, other: object) -> bool | NotImplementedType:
+            """
+                This function check if the two Event object matches,
+                by checking if the object is an Event object and if
+                the Event IDs matches.
+                  
+                Args:
+                other (object) - The Event object to check if it matches.
           
+                Returns:
+                NotImplemented if the other object is not an Event object.
+                False if both of the Event IDs does not match.
+                True if both of the Event IDs does match.
+            """
             if not isinstance(other, Event):
                 return NotImplemented
             if self._Event_id != other._Event_id:
