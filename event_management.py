@@ -348,6 +348,12 @@ class concert(Event):
         else:
             self.performance_duration=None
 
+        def change_age_restriction(self,new_age:int)->bool:
+            if new_age>=0 and new_age>=self.age_restriction:
+                self.age_restriction=new_age
+                return True
+            return False
+
 
 
 class Attendee:
