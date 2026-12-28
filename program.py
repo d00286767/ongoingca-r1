@@ -11,16 +11,16 @@ venue_2=Venue(2, "Croke Park", 50000)
 venue_3=Venue(3, "Aviva Stadium", 50000)
 
 # 10 events 3 events 3 concert 4 conference
-event_1=Event(1,"Conference on AI",Date(2026,5,4),time(10,0),50,venue_1,False,100.0)
-event_2=Event(2,"Conference on ML",Date(2026,7,25),time(14,0),100,venue_2,False,150.0)
-event_3=Event(3,"Conference on Data Science",Date(2026,8,16),time(9,0),200,venue_3,False,200.0)
-event_4=concert("Ed Sheeran","Pop",18,time(2,0),4,"Ed Sheeran Live",Date(2026,3,12),time(19,0),50000,venue_2,False,250.0)
-event_5=concert("Coldplay","Rock",12,time(2,30),5,"Coldplay Live",Date(2026,2,21),time(20,0),50000,venue_3,False,300.0)
-event_6 = conference("Tech Conference", 5, "Dr. Smith", True, 6, "Tech Conference 2026", Date(2026, 9, 15), time(10, 0), 300, venue_1, False, 150.0)
-event_7 = conference("Business Conference", 3, "Ms. Johnson", False, 7, "Business Conference 2026", Date(2026, 10, 20), time(9, 30), 200, venue_2, False, 120.0)
-event_8 = conference("Health Conference", 4, "Dr. Lee", True, 8, "Health Conference 2026", Date(2026, 11, 5), time(14, 0), 250, venue_3, False, 180.0)
-event_9 = conference("Education Conference", 6, "Prof. Brown", False, 9, "Education Conference 2026", Date(2026, 12, 10), time(11, 0), 150, venue_1, False, 100.0)
-event_10 = conference("Science Conference", 2, "Dr. Wilson", True, 10, "Science Conference 2026", Date(2026, 12, 20), time(13, 30), 180, venue_2, False, 130.0)
+event_1=Event(1,"Conference on AI",Date(2027,3,15),time(10,0),50,venue_1,False,100.0)
+event_2=Event(2,"Conference on ML",Date(2027,7,25),time(14,0),100,venue_2,False,150.0)
+event_3=Event(3,"Conference on Data Science",Date(2027,8,16),time(9,0),200,venue_3,False,200.0)
+event_4=concert("Ed Sheeran","Pop",18,time(2,0),4,"Ed Sheeran Live",Date(2027,3,12),time(19,0),50000,venue_2,False,250.0)
+event_5=concert("Coldplay","Rock",12,time(2,30),5,"Coldplay Live",Date(2027,2,21),time(20,0),50000,venue_3,False,300.0)
+event_6 = conference("Tech Conference", 5, "Dr. Smith", True, 6, "Tech Conference 2027", Date(2027, 9, 15), time(10, 0), 300, venue_1, False, 150.0)
+event_7 = conference("Business Conference", 3, "Ms. Johnson", False, 7, "Business Conference 2027", Date(2027, 10, 20), time(9, 30), 200, venue_2, False, 120.0)
+event_8 = conference("Health Conference", 4, "Dr. Lee", True, 8, "Health Conference 2027", Date(2027, 11, 5), time(14, 0), 250, venue_3, False, 180.0)
+event_9 = conference("Education Conference", 6, "Prof. Brown", False, 9, "Education Conference 2027", Date(2027, 12, 10), time(11, 0), 150, venue_1, False, 100.0)
+event_10 = conference("Science Conference", 2, "Dr. Wilson", True, 10, "Science Conference 2027", Date(2027, 12, 20), time(13, 30), 180, venue_2, False, 130.0)
 
 # 5 Bookings
 booking_1=Booking(person_1,event_1,Date(2026,5,4),False)
@@ -77,12 +77,12 @@ event_3.cancel_event()
 # print(" ")
 
 #display all the active events
-print("*"*50)
-print("Active Events:")
-for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, event_8, event_9, event_10]:
-    if event.cancelled == False:
-        print(event)
-        print("*"*50)
+# print("*"*50)
+# print("Active Events:")
+# for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, event_8, event_9, event_10]:
+#     if event.cancelled == False:
+#         print(event)
+#         print("*"*50)
 
 # #Display cancelled Bookings
 # for result in [booking_1,booking_2,booking_3,booking_4,booking_5]:
