@@ -1073,6 +1073,15 @@ class VipAttendee(Attendee):
                 f"lounge access: {self.lounge_access}")
 
     def __rep__(self):
+        """
+            This function will return a string that contains developer
+            information of the VipAttendee object.
+
+            Returns:
+                    A string that contains the name, email, access level,
+                    priority access and lounge access in the developer
+                    information format.
+        """
         return f"VipAttendee(name={self.name}, email={self.email}, access level={self.access_level}, priority access={self.priority_access}, lounge access={self.lounge_access})"
 
 
