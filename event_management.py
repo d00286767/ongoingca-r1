@@ -519,6 +519,11 @@ class conference(Event):
                 f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
                 f"{super().__str__()}")
 
+    def __repr__(self) -> str:
+        return (f"Conference(conference_type={self._conference_type}, number_of_sessions={self.number_of_sessions}, "
+                f"keynote_speaker_name={self.keynote_speaker_name}, {super().__repr__()})")
+    
+
 
 
 class Attendee:
