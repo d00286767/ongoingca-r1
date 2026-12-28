@@ -481,6 +481,12 @@ class concert(Event):
             return True
 
         def calc_finish_time(self) -> int:
+            """
+            This function will calculate the finish time of the concert by adding the performance duration to the start time.
+
+            Returns:
+                The finish time of the concert as an integer representing the hour.
+            """
             return self.start_time.hour + self.performance_duration
 
         
