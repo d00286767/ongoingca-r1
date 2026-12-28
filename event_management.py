@@ -460,7 +460,7 @@ class concert(Event):
                             f"Performance Duration: {self.performance_duration}\n"
                             f"{super().__format__('current')}")
                 case _:
-                    return __str__(self)
+                    return str(self)
 
  
 
