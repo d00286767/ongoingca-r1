@@ -86,7 +86,7 @@ class Venue:
         Returns:
             A string format based on the users input.
         """
-        
+
         match format_spec.lower():
             case "basic":
                 return (f"{self.name} is a {self._Capacity} capacity venue.")
@@ -96,7 +96,10 @@ class Venue:
             case _:
                 return str(self)
 
-    
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+        if not isinstance(other, Venue):
+            return NotImplemented
+        return self._Venue_id == other._Venue_id
 
 
 class Event:
