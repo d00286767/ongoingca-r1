@@ -1,5 +1,5 @@
 
-from datetime import date as Date, time
+from datetime import date as Date, time, timedelta
 from re import match
 from types import NotImplementedType
 from unittest import case
@@ -224,14 +224,14 @@ class Event:
         self.cancelled=True
         return True
 
-    def calc_finish_time(self) -> int:
+    def calc_finish_time(self) -> time:
         """
         This function will calculate the finish time of the event by adding 2 hours to the start time.
 
         Returns:
-            The finish time of the event as an integer representing the hour.
+            The finish time of the event as a time object.
         """
-        return self.start_time.hour + 2
+        return self.start_time + timedelta(hours=2)
 
 
     
@@ -480,14 +480,14 @@ class concert(Event):
                 return False
             return True
 
-        def calc_finish_time(self) -> int:
+        def calc_finish_time(self) -> time:
             """
             This function will calculate the finish time of the concert by adding the performance duration to the start time.
 
             Returns:
-                The finish time of the concert as an integer representing the hour.
+                The finish time of the concert as a time object.
             """
-            return self.start_time.hour + self.performance_duration
+            return self.start_time + timedelta(hours=self.performance_duration)
 
         
 class conference(Event):
@@ -541,6 +541,9 @@ class conference(Event):
            if self.event_id.lower() != other.event_id.lower():
                return False
            return True
+
+    def calc_finish_time(self) -> time:
+        return self.start_time + timedelta(hours=1)
 
 
 class Attendee:
