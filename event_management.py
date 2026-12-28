@@ -580,11 +580,24 @@ class conference(Event):
                 return  str(self)
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
-           if not isinstance(other, conference):
-               return NotImplemented
-           if self.event_id.lower() != other.event_id.lower():
-               return False
-           return True
+        """
+        This function check if the two Conference object matches,
+        by checking if the object is a Conference object and if
+        the Event IDs matches.
+
+        Args:
+            other (object) - The Conference object to check if it matches.
+        
+        Returns:
+            NotImplemented if the other object is not a Conference object.
+            False if both of the Event IDs does not match.
+            True if both of the Event IDs does match.
+        """
+        if not isinstance(other, conference):
+            return NotImplemented
+        if self.event_id.lower() != other.event_id.lower():
+            return False
+        return True
 
     def calc_finish_time(self) -> time:
         return self.start_time + timedelta(hours=1)
