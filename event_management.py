@@ -162,7 +162,7 @@ class Event:
         self.cancelled=True
         return True
 
-    def calc_finish_time(self):
+    def calc_finish_time(self) -> int:
         """
         This function will calculate the finish time of the event by adding 2 hours to the start time.
 
@@ -193,6 +193,10 @@ class Event:
                 f"Capacity: {self._capacity}\n"
                 f"Cancelled: {answer}\n"
                 f"Ticket Price: {self.ticketprice}\n")
+
+    def __repr__(self) -> str:
+        return ("Event(event_id={self._Event_id}, title={self.title}, date={self.date}, "
+                "start_time={self.start_time}, capacity={self._capacity}, venue={self.venue}, cancelled={self.cancelled}, ticketprice={self.ticketprice})")
 
 class Attendee:
     counter:int=0
