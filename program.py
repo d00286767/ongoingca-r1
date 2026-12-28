@@ -77,12 +77,12 @@ event_3.cancel_event()
 # print(" ")
 
 #display all the active events
-# print("*"*50)
-# print("Active Events:")
-# for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, event_8, event_9, event_10]:
-#     if event.cancelled == False:
-#         print(event)
-#         print("*"*50)
+print("*"*50)
+print("Active Events:")
+for event in [event_1, event_2, event_3, event_4, event_5, event_6, event_7, event_8, event_9, event_10]:
+    if event.cancelled == False:
+        print(event)
+        print("*"*50)
 
 # #Display cancelled Bookings
 # for result in [booking_1,booking_2,booking_3,booking_4,booking_5]:
