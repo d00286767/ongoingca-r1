@@ -434,6 +434,17 @@ class concert(Event):
                     f"{super().__repr__()})")
 
         def __format__(self, format_spec: str) -> str:
+            """
+            This function will return a string depending on the format specification.
+            
+            Args:
+            
+                format_spec (str): The format specification.
+                
+            Returns:
+                A string format based on the format specification.    
+            
+            """
             match format_spec.lower():
                 case "basic":
                     return (f"{self._artist_name} is performing {self._music_genre} music at {self.venue} on {self.date}.")
