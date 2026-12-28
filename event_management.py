@@ -372,6 +372,20 @@ class concert(Event):
             return (f"Concert(artist_name={self._artist_name}, music_genre={self._music_genre}, "
                     f"age_restriction={self.age_restriction}, performance_duration={self.performance_duration}, "
                     f"{super().__repr__()})")
+
+        def __format__(self, format_spec: str) -> str:
+            match format_spec.lower():
+                case "basic":
+                    return (f"{self._artist_name} is performing {self._music_genre} music at {self.venue} on {self.date}.")
+                case "current":
+                    return (f"Concert: {self._artist_name}\n"
+                            f"Music Genre: {self._music_genre}\n"
+                            f"Age Restriction: {self.age_restriction}\n"
+                            f"Performance Duration: {self.performance_duration}\n"
+                            f"{super().__format__('current')}")
+                case _:
+                    return __str__(self)
+
         
         
 
