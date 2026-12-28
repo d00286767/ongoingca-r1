@@ -205,7 +205,18 @@ class Event:
         """
         return ("Event(event_id={self._Event_id}, title={self.title}, date={self.date}, "
                 "start_time={self.start_time}, capacity={self._capacity}, venue={self.venue}, cancelled={self.cancelled}, ticketprice={self.ticketprice})")
-
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return (f"{self.title} is a {self._capacity} capacity event at {self.venue} on {self.date}.")
+            case "current":
+                return (f"Event: {self.title}\n"
+                        f"Venue: {self.venue}\n"
+                        f"Cancelled: {self.cancelled}\n"
+                        f"Date: {self.date}")
+            case _:
+                return str(self)
+        
 class Attendee:
     counter:int=0
 
