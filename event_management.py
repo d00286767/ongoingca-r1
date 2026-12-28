@@ -548,6 +548,13 @@ class conference(Event):
                 f"{super().__str__()}")
 
     def __repr__(self) -> str:
+        """
+        This function will return a string that contains developer
+        information of the Conference object.
+
+        Returns:
+            A string that contains the conference_type, number_of_sessions, keynote_speaker_name and the Event object in a Conference object format.
+        """
         return (f"Conference(conference_type={self._conference_type}, number_of_sessions={self.number_of_sessions}, "
                 f"keynote_speaker_name={self.keynote_speaker_name}, {super().__repr__()})")
     
