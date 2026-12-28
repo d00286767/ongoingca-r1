@@ -1095,7 +1095,7 @@ class VipAttendee(Attendee):
 
             Returns:
                     A string format based on the users input.
-               """
+        """
         match format_spec.lower():
             case "basic":
                 return super().__str__()
@@ -1108,6 +1108,12 @@ class VipAttendee(Attendee):
                 return str(self)
 
 
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+        if not isinstance(other, VipAttendee):
+            return NotImplemented
+        if super().__eq__(other):
+            return True
+        return False
 
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 # person_2=Attendee("Tom","Tommy@gmail.com")
