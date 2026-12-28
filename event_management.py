@@ -368,6 +368,12 @@ class concert(Event):
                     f"Performance Duration: {self.performance_duration}\n"
                     f"{super().__str__()}")
         
+        def __repr__(self) -> str:
+            return (f"Concert(artist_name={self._artist_name}, music_genre={self._music_genre}, "
+                    f"age_restriction={self.age_restriction}, performance_duration={self.performance_duration}, "
+                    f"{super().__repr__()})")
+        
+        
 
 
 
