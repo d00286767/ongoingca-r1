@@ -64,6 +64,14 @@ class Venue:
                 f"Name: {self.name}\n"
                 f"Capacity: {self._Capacity}")
     def __repr__(self) -> str:
+        """
+        This function will return a string that contains developer
+        information of the Venue object.
+                
+        Returns:
+            
+            A string that contains the Venue_id, name and Capacity in a Venue object format.
+        """
         return ("Venue(Venue_id={self._Venue_id}, name={self.name}, Capacity={self._Capacity})")
 
 
