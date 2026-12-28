@@ -110,10 +110,19 @@ class Venue:
             False if both of the Venue IDs does not match.
             True if both of the Venue IDs does match.
         """
-        
+
         if not isinstance(other, Venue):
             return NotImplemented
         return self._Venue_id == other._Venue_id
+
+    def __hash__(self) -> int:
+        """
+        This function generate a hash using the Venue ID.
+        
+        Returns:
+            A hash value given to the Venue ID.
+        """
+        return hash(self._Venue_id)
 
 
 class Event:
