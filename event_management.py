@@ -74,6 +74,18 @@ class Venue:
         """
         return ("Venue(Venue_id={self._Venue_id}, name={self.name}, Capacity={self._Capacity})")
 
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return (f"{self.name} is a {self._Capacity} capacity venue.")
+            case "current":
+                return (f"Venue: {self.name}\n"
+                        f"Capacity: {self._Capacity}")  
+            case _:
+                return str(self)
+
+    
+
 
 class Event:
     def __init__(self,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
