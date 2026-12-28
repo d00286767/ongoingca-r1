@@ -318,8 +318,13 @@ class Event:
         """
         return hash(self._Event_id)
 
-        
-        
+class concert(Event):
+    pass        
+
+
+
+
+
 class Attendee:
     counter:int=0
 
