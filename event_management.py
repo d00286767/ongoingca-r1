@@ -97,6 +97,20 @@ class Venue:
                 return str(self)
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
+        """
+        This function check if the two Venue object matches,
+        by checking if the object is a Venue object and if
+        the Venue IDs matches.
+
+        Args:
+            other (object) - The Venue object to check if it matches.
+        
+        Returns:
+            NotImplemented if the other object is not a Venue object.
+            False if both of the Venue IDs does not match.
+            True if both of the Venue IDs does match.
+        """
+        
         if not isinstance(other, Venue):
             return NotImplemented
         return self._Venue_id == other._Venue_id
