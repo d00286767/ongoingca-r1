@@ -523,7 +523,19 @@ class conference(Event):
         return (f"Conference(conference_type={self._conference_type}, number_of_sessions={self.number_of_sessions}, "
                 f"keynote_speaker_name={self.keynote_speaker_name}, {super().__repr__()})")
     
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return (f"{self._conference_type} conference with {self.number_of_sessions} sessions and keynote speaker {self.keynote_speaker_name} at {self.venue} on {self.date}.")
+            case "current":
+                return (f"Conference Type: {self._conference_type}\n"
+                        f"Number of Sessions: {self.number_of_sessions}\n"
+                        f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
+                        f"{super().__format__('current')}")
+            case _:
+                return  str(self)
 
+   
 
 
 class Attendee:
