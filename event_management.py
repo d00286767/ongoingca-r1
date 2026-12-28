@@ -1084,6 +1084,18 @@ class VipAttendee(Attendee):
         """
         return f"VipAttendee(name={self.name}, email={self.email}, access level={self.access_level}, priority access={self.priority_access}, lounge access={self.lounge_access})"
 
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return super().__str__()
+            case "privileges":
+                return (f"{self.name} privileges:\n"
+                        f"access level: {self.access_level}\n"
+                        f"priority access: {self.priority_access}\n"
+                        f"lounge access: {self.lounge_access}")
+            case _:
+                return str(self)
+
 
 
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
