@@ -161,6 +161,12 @@ class Event:
             return False
         self.cancelled=True
         return True
+
+    def calc_finish_time(self):
+        return self.start_time.hour + 2
+
+
+    
     def __str__(self) -> str:
         """
         This function will return a string containing the Event Information and check if it is cancelled.
