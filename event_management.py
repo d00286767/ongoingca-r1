@@ -747,7 +747,7 @@ class Attendee:
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
         """
-              This function check if the two Attendee object matches,
+              This function checks if the two Attendee object matches,
               by checking if the object is an Attendee object and if
               the Attendee IDs matches.
 
@@ -766,6 +766,18 @@ class Attendee:
         return True
 
     def __ne__(self, other: object) -> bool | NotImplementedType:
+        """
+                     This function checks if the two Attendee object does not match,
+                     by checking if the object is an Attendee object and if
+                     the Attendee IDs matches.
+
+                     Args:
+                         other (object) - The Attendee object to check if it matches.
+
+                     Returns:
+                         True if both of the Attendee IDs does not match.
+                         False if both of the Attendee IDs does match.
+        """
         return not self == other
 
     def __hash__(self) -> int:
