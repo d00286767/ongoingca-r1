@@ -1185,6 +1185,12 @@ class StudentAttendee(Attendee):
             return True
         return False
 
+    def __str__(self)->str:
+        return (f"Student ID: {self.student_id}\n"
+                f"{super().__str__()}\n"
+                f"Institution: {self.institution}\n"
+                f"Course Title: {self.course_title}")
+
 
 
 
