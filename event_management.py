@@ -1209,6 +1209,17 @@ class StudentAttendee(Attendee):
         """
         return f"StudentAttendee(student_id={self.student_id},name={self.name}, email={self.email}, institution={self.institution}, course_title={self.course_title}, dis_percent={self.dis_percent})"
 
+    def __format__(self, format_spec: str) -> str:
+        match format_spec.lower():
+            case "basic":
+                return super().__str__()
+            case "profile":
+                return (f"Name: {self.name}\n"
+                        f"Student ID: {self.student_id}\n"
+                        f"Institution: {self.institution}\n"
+                        f"Course Title: {self.course_title}")
+            case _:
+                return str(self)
 
 
 
