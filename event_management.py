@@ -1163,10 +1163,11 @@ class StudentAttendee(Attendee):
         else:
             self.course_title=None
 
-        if dis_percent>=0:
+        if dis_percent>=0 and dis_percent<=100:
             self.dis_percent=dis_percent
         else:
             self.dis_percent=0
+
 
 
 
