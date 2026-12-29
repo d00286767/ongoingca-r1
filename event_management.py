@@ -501,14 +501,14 @@ class concert(Event):
     
         
 class conference(Event):
-    def __init__(self,conference_type:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
+    def __init__(self,conference_topic:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float):
         """
-        This function will take in the conference_type, number_of_sessions, keynote_speaker_name, catering_included, Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
+        This function will take in the conference_topic, number_of_sessions, keynote_speaker_name, catering_included, Event_id, title, date, start_time, capacity, venue, cancelled and ticketprice and store the values.
         It will check if the number_of_sessions is greater than or equal to 0. If this check fails, the corresponding attribute will be set to None.
 
 
         Args:
-            conference_type (str): Conference's type.
+            conference_topic (str): Conference's topic.
             number_of_sessions (int): Conference's number of sessions.
             keynote_speaker_name (str): Conference's keynote speaker name.
             catering_included (bool): Whether catering is included.
@@ -526,10 +526,10 @@ class conference(Event):
         """
         super().__init__(Event_id, title, date, start_time, capacity, venue, cancelled, ticketprice)  
 
-        if conference_type is not None:
-            self._conference_type=conference_type
+        if conference_topic is not None:
+            self._conference_topic=conference_topic
         else:
-            self._conference_type=None
+            self._conference_topic=None
 
         if number_of_sessions is not None:
             if number_of_sessions>=0:
@@ -557,7 +557,7 @@ class conference(Event):
             A string containing the Conference Information.
         """
         return (f"Conference Information\n"
-                f"Conference Type: {self._conference_type}\n"
+                f"Conference Topic: {self._conference_topic}\n"
                 f"Number of Sessions: {self.number_of_sessions}\n"
                 f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
                 f"Catering Included: {self.catering_included}\n"
@@ -569,9 +569,9 @@ class conference(Event):
         information of the Conference object.
 
         Returns:
-            A string that contains the conference_type, number_of_sessions, keynote_speaker_name and the Event object in a Conference object format.
+            A string that contains the conference_topic, number_of_sessions, keynote_speaker_name and the Event object in a Conference object format.
         """
-        return (f"Conference(conference_type={self._conference_type}, number_of_sessions={self.number_of_sessions}, "
+        return (f"Conference(conference_topic={self._conference_topic}, number_of_sessions={self.number_of_sessions}, "
                 f"keynote_speaker_name={self.keynote_speaker_name}, catering_included={self.catering_included}, {super().__repr__()})")
     
     def __format__(self, format_spec: str) -> str:
@@ -586,9 +586,9 @@ class conference(Event):
         """
         match format_spec.lower():
             case "basic":
-                return (f"{self._conference_type} conference with {self.number_of_sessions} sessions and keynote speaker {self.keynote_speaker_name} at {self.venue} on {self.date}.")
+                return (f"{self._conference_topic} conference with {self.number_of_sessions} sessions and keynote speaker {self.keynote_speaker_name} at {self.venue} on {self.date}.")
             case "current":
-                return (f"Conference Type: {self._conference_type}\n"
+                return (f"Conference Topic: {self._conference_topic}\n"
                         f"Number of Sessions: {self.number_of_sessions}\n"
                         f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
                         f"Catering Included: {self.catering_included}\n"
