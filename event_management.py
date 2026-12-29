@@ -1148,17 +1148,17 @@ class StudentAttendee(Attendee):
         """
         super().__init__(name,email)
 
-        if student_id:
+        if student_id and len(student_id.strip())>0:
             self.student_id=student_id
         else:
             self.student_id=None
 
-        if institution is not None:
+        if institution:
             self.institution=institution
         else:
-            self.course_title=None
+            self.institution=None
 
-        if course_title is not None:
+        if course_title:
             self.course_title=course_title
         else:
             self.course_title=None
