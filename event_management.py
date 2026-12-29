@@ -1139,9 +1139,9 @@ class VipAttendee(Attendee):
         """
         if not isinstance(other, VipAttendee):
             return NotImplemented
-        if super().__eq__(other):
-            return True
-        return False
+        if super().__ne__(other):
+            return False
+        return True
 
 class StudentAttendee(Attendee):
     def __init__(self,student_id: str, name: str, email: str | None, institution: str | None, course_title: str | None, dis_percent: int)->None:
