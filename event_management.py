@@ -1168,6 +1168,12 @@ class StudentAttendee(Attendee):
         else:
             self.dis_percent=0
 
+    def change_discount(self,value: int)->bool:
+        if value>=0 and value<=100:
+            self.dis_percent=value
+            return True
+        return False
+
 
 
 
