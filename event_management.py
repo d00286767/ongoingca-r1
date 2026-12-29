@@ -543,6 +543,11 @@ class conference(Event):
             self.keynote_speaker_name=keynote_speaker_name
         else:
             self.keynote_speaker_name=None
+
+        if catering_included is not None:
+            self.catering_included=catering_included
+        else:
+            self.catering_included=False
            
     def __str__(self) -> str:
         """
@@ -555,6 +560,7 @@ class conference(Event):
                 f"Conference Type: {self._conference_type}\n"
                 f"Number of Sessions: {self.number_of_sessions}\n"
                 f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
+                f"Catering Included: {self.catering_included}\n"
                 f"{super().__str__()}")
 
     def __repr__(self) -> str:
@@ -566,7 +572,7 @@ class conference(Event):
             A string that contains the conference_type, number_of_sessions, keynote_speaker_name and the Event object in a Conference object format.
         """
         return (f"Conference(conference_type={self._conference_type}, number_of_sessions={self.number_of_sessions}, "
-                f"keynote_speaker_name={self.keynote_speaker_name}, {super().__repr__()})")
+                f"keynote_speaker_name={self.keynote_speaker_name}, catering_included={self.catering_included}, {super().__repr__()})")
     
     def __format__(self, format_spec: str) -> str:
         """
@@ -585,6 +591,7 @@ class conference(Event):
                 return (f"Conference Type: {self._conference_type}\n"
                         f"Number of Sessions: {self.number_of_sessions}\n"
                         f"Keynote Speaker Name: {self.keynote_speaker_name}\n"
+                        f"Catering Included: {self.catering_included}\n"
                         f"{super().__format__('current')}")
             case _:
                 return  str(self)
