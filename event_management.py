@@ -1128,8 +1128,33 @@ class VipAttendee(Attendee):
             return True
         return False
 
-class StudentAttendee:
-    pass
+class StudentAttendee(Attendee):
+    def __init__(self,student_id: str, name: str, email: str | None, institution: str | None, course_title: str | None, dis_percent: int)->None:
+        super().__init__(name,email)
+
+        if student_id:
+            self.student_id=student_id
+        else:
+            self.student_id=None
+
+        if institution is not None:
+            self.institution=institution
+        else:
+            self.course_title=None
+
+        if course_title is not None:
+            self.course_title=course_title
+        else:
+            self.course_title=None
+
+        if dis_percent>=0:
+            self.dis_percent=dis_percent
+        else:
+            self.dis_percent=0
+
+
+
+
 
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
 # person_2=Attendee("Tom","Tommy@gmail.com")
