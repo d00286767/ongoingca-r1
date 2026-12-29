@@ -1130,6 +1130,22 @@ class VipAttendee(Attendee):
 
 class StudentAttendee(Attendee):
     def __init__(self,student_id: str, name: str, email: str | None, institution: str | None, course_title: str | None, dis_percent: int)->None:
+        """
+                This function will take in the name, email, institution, course title and discount percentage.
+                The super class is called to create the Attendee object using the name and email.
+                The student id, institution and course title is checked if it is present.
+                The discount percentage is checked if the integer is above 0.
+
+                Args:
+                    name (str): Attendee's name.
+                    email (str | None): Attendee's email.
+                    institution (str | None): Attendee's place of study.
+                    course title (str | None): Attendee's course name.
+                    dis_percent (int): Attendee's discount percentage.
+
+                Returns:
+                        None
+        """
         super().__init__(name,email)
 
         if student_id:
