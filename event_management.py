@@ -1186,6 +1186,13 @@ class StudentAttendee(Attendee):
         return False
 
     def __str__(self)->str:
+        """
+            This function will return a string that contains
+            the Student Attendee's information.
+
+            Returns:
+                    It returns a string containing the Student Attendee's Information.
+        """
         return (f"Student ID: {self.student_id}\n"
                 f"{super().__str__()}\n"
                 f"Institution: {self.institution}\n"
