@@ -1169,6 +1169,17 @@ class StudentAttendee(Attendee):
             self.dis_percent=0
 
     def change_discount(self,value: int)->bool:
+        """
+                This function will change the Student Attendee's
+                discount percentage value.
+
+                Args:
+                        value (int) - the discount percentage value to be changed.
+
+                Returns:
+                        True if the discount percentage value is changed.
+                        False if the discount percentage value is not changed.
+        """
         if value>=0 and value<=100:
             self.dis_percent=value
             return True
