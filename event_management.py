@@ -765,6 +765,9 @@ class Attendee:
             return False
         return True
 
+    def __ne__(self, other: object) -> bool | NotImplementedType:
+        return not self == other
+
     def __hash__(self) -> int:
         """
               This function generate a hash using the Attendee ID.
@@ -1231,7 +1234,6 @@ class StudentAttendee(Attendee):
                         f"Course Title: {self.course_title}")
             case _:
                 return str(self)
-
 
 
 
