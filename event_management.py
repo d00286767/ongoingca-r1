@@ -1210,6 +1210,17 @@ class StudentAttendee(Attendee):
         return f"StudentAttendee(student_id={self.student_id},name={self.name}, email={self.email}, institution={self.institution}, course_title={self.course_title}, dis_percent={self.dis_percent})"
 
     def __format__(self, format_spec: str) -> str:
+        """
+                This function will return a string depending on
+                the value stored in format spec chosen by the user.
+
+                Args:
+                    format_spec (str) - chooses which format returns
+                    based on the user input.
+
+                Returns:
+                        A string format based on the users input.
+        """
         match format_spec.lower():
             case "basic":
                 return super().__str__()
