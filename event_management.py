@@ -1199,6 +1199,14 @@ class StudentAttendee(Attendee):
                 f"Course Title: {self.course_title}")
 
     def __rep__(self):
+        """
+                  This function will return a string that contains developer
+                  information of the StudentAttendee object.
+
+                  Returns:
+                          A string that contains the student id,name, email, institution, course title
+                          and discount percentage in the developer information format.
+        """
         return f"StudentAttendee(student_id={self.student_id},name={self.name}, email={self.email}, institution={self.institution}, course_title={self.course_title}, dis_percent={self.dis_percent})"
 
 
