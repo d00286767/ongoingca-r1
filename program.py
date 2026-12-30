@@ -4,13 +4,13 @@ from event_management import *
 attendee_1=Attendee("Gian", "d00288733@student.dkit.ie")
 attendee_2=Attendee("Michael","michaelsmith@yahoo.ie")
 attendee_3=Attendee("Susan","suswal@outlook.com")
-attendee_4=StudentAttendee("D004324","Tim","Tim@gmail.com","Dkit","Nursing",10)
-attendee_5=StudentAttendee("Student ID","Andy","Andy@Student.gmail.com","Trinity","Computer Science",-5)
-attendee_6=StudentAttendee("CE213213","Anna","Ana@yahoo.ie","DCU","Engineering",56)
-attendee_7=VipAttendee("Steve","Steve@yahoo.ie",3,False,True)
-attendee_8=VipAttendee("Linda","Linda@gmail.com",4,True,True)
-attendee_9=VipAttendee("Lisa","Lisa@gmail.com",5,False,False)
-attendee_10=VipAttendee("Sam","Sam@hotmail.com",1,False,False)
+attendee_4=StudentAttendee("D004324","Tim","tim@gmail.com","Dkit","Nursing",10)
+attendee_5=StudentAttendee("Student ID","Andy","andy@Student.gmail.com","Trinity","Computer Science",-5)
+attendee_6=StudentAttendee("CE213213","Anna","ana@yahoo.ie","DCU","Engineering",56)
+attendee_7=VipAttendee("Steve","steve@yahoo.ie",3,False,True)
+attendee_8=VipAttendee("Linda","linda@gmail.com",4,True,True)
+attendee_9=VipAttendee("Lisa","lisa@gmail.com",5,False,False)
+attendee_10=VipAttendee("Sam","sam@hotmail.com",1,False,False)
 
 attendee_list_1=[attendee_1,attendee_4,attendee_10]
 attendee_list_2=[attendee_2,attendee_6,attendee_9]
@@ -42,6 +42,7 @@ booking_2=Booking(attendee_list_2,event_2,Date(2026,7,25),True)
 booking_3=Booking(attendee_list_3,event_3,Date(2026,8,16),False)
 booking_4=Booking(attendee_list_4,event_4,Date(2026,3,12),True)
 booking_5=Booking(attendee_list_5,event_5,Date(2026,2,21),False)
+booking_list=[booking_1,booking_2,booking_3,booking_4,booking_5]
 
 #Display Venues
 print("Venues:")
@@ -49,15 +50,15 @@ for place in [venue_1,venue_2,venue_3]:
     print(f"{place.name}")
 print(" ")
 print("-"*50)
-# #Display bookings
-# print("Current Bookings")
-# print(" ")
-# for part in [booking_1,booking_2,booking_3,booking_4,booking_5]:
-#     # print(f"Name:{part.attendee.name}")
-#     print(f"Title: {part.event.title}")
-#     print(f"Venue: {part.event.venue} ")
-#     print(" ")
-# print("*"*50)
+
+#Display bookings
+#print("Current Bookings")
+#print(" ")
+#for part in booking_list:
+ #   for name in part.attendee_list:
+  #      print(f"{name}")
+   #     print(part.event)
+
 
 # print("Changing the emails")
 # #Changing the email without an @.
