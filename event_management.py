@@ -1296,8 +1296,8 @@ class StudentAttendee(Attendee):
 
 
 
-person_1=Attendee("Gian", "d00288733@student.dkit.ie")
-print(person_1)
+#person_1=Attendee("Gian", "d00288733@student.dkit.ie")
+#print(person_1)
 # person_2=Attendee("Tom","Tommy@gmail.com")
 # venue_1=Venue(1, "Dkit", 100)
 # event_1=Event(1,"Conference","conference",Date(2027,8,26),time(10,0),100,venue_1,False,50.0)
