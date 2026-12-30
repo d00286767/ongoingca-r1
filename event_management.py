@@ -1096,7 +1096,7 @@ class VipAttendee(Attendee):
         """
         return (f"{super().__str__()}\n"
                 f"access level: {self.access_level}\n"
-                f"priority level: {self.priority_access}"
+                f"priority level: {self.priority_access}\n"
                 f"lounge access: {self.lounge_access}")
 
     def __rep__(self):
@@ -1296,7 +1296,8 @@ class StudentAttendee(Attendee):
 
 
 
-# person_1=Attendee("Gian", "d00288733@student.dkit.ie")
+person_1=Attendee("Gian", "d00288733@student.dkit.ie")
+print(person_1)
 # person_2=Attendee("Tom","Tommy@gmail.com")
 # venue_1=Venue(1, "Dkit", 100)
 # event_1=Event(1,"Conference","conference",Date(2027,8,26),time(10,0),100,venue_1,False,50.0)
@@ -1308,6 +1309,9 @@ class StudentAttendee(Attendee):
 # answer=booking_1.get_contact_info(person_1)
 # print(answer)
 
+attendee_4=StudentAttendee("D004324","Tim","tim@gmail.com","Dkit","Nursing",10)
+attendee_5=StudentAttendee("Student ID","Andy","andy@student.gmail.com","Trinity","Computer Science",-5)
+attendee_6=StudentAttendee("CE213213","Anna","ana@yahoo.ie","DCU","Engineering",56)
 
 
 
