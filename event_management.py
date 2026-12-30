@@ -1258,7 +1258,7 @@ class StudentAttendee(Attendee):
         """
                 This function check if the two StudentAttendee object matches,
                 by checking if the object is a StudentAttendee object and if
-                the Attendee IDs matches.
+                the Attendee IDs and student IDs matches.
 
                 Args:
                     other (object) - The Student Attendee object to check if it matches.
