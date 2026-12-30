@@ -1254,6 +1254,12 @@ class StudentAttendee(Attendee):
             case _:
                 return str(self)
 
+    def __eq__(self, other: object) -> bool | NotImplementedType:
+        if not isinstance(other, StudentAttendee):
+            return NotImplemented
+        if super().__ne__(other):
+            return False
+        return True
 
 
 
