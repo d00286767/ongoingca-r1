@@ -1255,6 +1255,19 @@ class StudentAttendee(Attendee):
                 return str(self)
 
     def __eq__(self, other: object) -> bool | NotImplementedType:
+        """
+                This function check if the two StudentAttendee object matches,
+                by checking if the object is a StudentAttendee object and if
+                the Attendee IDs matches.
+
+                Args:
+                    other (object) - The Student Attendee object to check if it matches.
+
+                Returns:
+                        NotImplemented if the other object is not a StudentAttendee object.
+                        False if both of the Attendee IDs does not match.
+                        True if both of the Attendee IDs does match.
+        """
         if not isinstance(other, StudentAttendee):
             return NotImplemented
         if super().__ne__(other):
