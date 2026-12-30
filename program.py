@@ -60,6 +60,22 @@ print("-"*50)
    #     print(part.event)
 
 
+
+print("-"*50)
+#Display all VIP Attendees
+print("ALL VIP ATTENDEES")
+for part in booking_list:
+    for check in part.attendee_list:
+        if isinstance(check,VipAttendee):
+            print(f"{check}")
+            print(f"Cancelled: {part.cancelled}")
+            print(f"Booking Date: {part.book_date}")
+            print(f"{part.event}")
+            print(" ")
+
+
+
+print("-"*50)
 # print("Changing the emails")
 # #Changing the email without an @.
 # check_email = person_1.update_email("d00288733student.dkit.ie")
