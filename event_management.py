@@ -1276,6 +1276,12 @@ class StudentAttendee(Attendee):
             return False
         return True
 
+    def get_contact_info(self):
+        return (f"{self.name} information:\n"
+                f"Email: {self.email}\n"
+                f"Course Title: {self.course_title}\n"
+                f"Institution: {self.institution}")
+
 
 
 # person_1=Attendee("Gian", "d00288733@student.dkit.ie")
