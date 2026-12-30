@@ -1,6 +1,6 @@
 from event_management import *
 
-# 3 Attendees
+# 10 Attendees
 attendee_1=Attendee("Gian", "d00288733@student.dkit.ie")
 attendee_2=Attendee("Michael","michaelsmith@yahoo.ie")
 attendee_3=Attendee("Susan","suswal@outlook.com")
@@ -12,6 +12,11 @@ attendee_8=VipAttendee("Linda","Linda@gmail.com",4,True,True)
 attendee_9=VipAttendee("Lisa","Lisa@gmail.com",5,False,False)
 attendee_10=VipAttendee("Sam","Sam@hotmail.com",1,False,False)
 
+attendee_list_1=[attendee_1,attendee_4,attendee_10]
+attendee_list_2=[attendee_2,attendee_6,attendee_9]
+attendee_list_3=[attendee_3,attendee_5,attendee_8]
+attendee_list_4=[attendee_2,attendee_6,attendee_7]
+attendee_list_5=[attendee_1,attendee_4,attendee_8]
 
 
 # 3 Venue
@@ -32,11 +37,11 @@ event_9 = conference("Education Conference", 6, "Prof. Brown", False, 9, "Educat
 event_10 = conference("Science Conference", 2, "Dr. Wilson", True, 10, "Science Conference 2027", Date(2027, 12, 20), time(13, 30), 180, venue_2, False, 130.0)
 
 # 5 Bookings
-booking_1=Booking(person_1,event_1,Date(2026,5,4),False)
-booking_2=Booking(person_2,event_2,Date(2026,7,25),True)
-booking_3=Booking(person_3,event_3,Date(2026,8,16),False)
-booking_4=Booking(person_1,event_4,Date(2026,3,12),True)
-booking_5=Booking(person_2,event_5,Date(2026,2,21),False)
+booking_1=Booking(attendee_list_1,event_1,Date(2026,5,4),False)
+booking_2=Booking(attendee_list_2,event_2,Date(2026,7,25),True)
+booking_3=Booking(attendee_list_3,event_3,Date(2026,8,16),False)
+booking_4=Booking(attendee_list_4,event_4,Date(2026,3,12),True)
+booking_5=Booking(attendee_list_5,event_5,Date(2026,2,21),False)
 
 #Display Venues
 print("Venues:")
