@@ -1277,6 +1277,13 @@ class StudentAttendee(Attendee):
         return True
 
     def get_contact_info(self):
+        """
+            This function will return a string containing the Student
+            Attendee's information that is formatted for user display.
+
+            Returns:
+                A string containing the Student Attendee's information.
+        """
         return (f"{self.name} information:\n"
                 f"Email: {self.email}\n"
                 f"Course Title: {self.course_title}\n"
