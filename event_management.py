@@ -911,10 +911,15 @@ class Booking:
         else:
             answer="No"
 
+        names=[]
+        for part in self.attendee_list:
+            names.append(part.name)
+
         return ("Details below:\n"
                 "Attendee details:\n"
                 " "
-                f"{self.attendee}\n"
+                f"List of names of the Booking:"
+                f"{names}\n"
                 f"Booking Date: {self.book_date}\n"
                 f"Booking Cancelled: {answer}\n"
                 "Event Details:\n"
