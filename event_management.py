@@ -1094,7 +1094,7 @@ class VipAttendee(Attendee):
             Returns:
                     It returns a string containing the Vip Attendee's Information.
         """
-        return (f"{super().__eq__()}\n"
+        return (f"{super().__str__()}\n"
                 f"access level: {self.access_level}\n"
                 f"priority level: {self.priority_access}"
                 f"lounge access: {self.lounge_access}")
