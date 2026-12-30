@@ -1272,6 +1272,8 @@ class StudentAttendee(Attendee):
             return NotImplemented
         if super().__ne__(other):
             return False
+        if self.student_id.lower()!=other.student_id.lower():
+            return False
         return True
 
 
