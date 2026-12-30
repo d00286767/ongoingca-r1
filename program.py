@@ -52,12 +52,13 @@ print(" ")
 print("-"*50)
 
 #Display bookings
-#print("Current Bookings")
-#print(" ")
-#for part in booking_list:
- #   for name in part.attendee_list:
-  #      print(f"{name}")
-   #     print(part.event)
+print("Current Bookings")
+print(" ")
+for part in booking_list:
+    for name in part.attendee_list:
+        print(f"{name}")
+        print(part.event)
+        print(f"Finish Time {part.event.calc_finish_time()}")
 
 
 
