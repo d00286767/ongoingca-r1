@@ -1,9 +1,18 @@
 from event_management import *
 
 # 3 Attendees
-person_1=Attendee("Gian", "d00288733@student.dkit.ie")
-person_2=Attendee("Michael","michaelsmith@yahoo.ie")
-person_3=Attendee("Susan","suswal@outlook.com")
+attendee_1=Attendee("Gian", "d00288733@student.dkit.ie")
+attendee_2=Attendee("Michael","michaelsmith@yahoo.ie")
+attendee_3=Attendee("Susan","suswal@outlook.com")
+attendee_4=StudentAttendee("D004324","Tim","Tim@gmail.com","Dkit","Nursing",10)
+attendee_5=StudentAttendee("Student ID","Andy","Andy@Student.gmail.com","Trinity","Computer Science",-5)
+attendee_6=StudentAttendee("CE213213","Anna","Ana@yahoo.ie","DCU","Engineering",56)
+attendee_7=VipAttendee("Steve","Steve@yahoo.ie",3,False,True)
+attendee_8=VipAttendee("Linda","Linda@gmail.com",4,True,True)
+attendee_9=VipAttendee("Lisa","Lisa@gmail.com",5,False,False)
+attendee_10=VipAttendee("Sam","Sam@hotmail.com",1,False,False)
+
+
 
 # 3 Venue
 venue_1=Venue(1, "Dkit", 100)
