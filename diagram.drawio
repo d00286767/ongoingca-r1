@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="mwfVORWHNlpJYaVWeoGp">
-    <mxGraphModel dx="1776" dy="969" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2146" dy="1171" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -65,6 +65,31 @@
             </Array>
             <mxPoint x="890" y="710" as="sourcePoint" />
             <mxPoint x="810" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-9" parent="1" style="shape=module;align=left;spacingLeft=20;align=center;verticalAlign=top;whiteSpace=wrap;html=1;" value="Conference" vertex="1">
+          <mxGeometry height="310" width="1200" x="1270" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-10" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Conference" vertex="1">
+          <mxGeometry height="210" width="1140" x="1310" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-11" parent="RccrvTdw1B6YNDkdb1vL-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;- conference_topic:str&lt;/div&gt;&lt;div&gt;+ number_of_sessions:int&lt;/div&gt;&lt;div&gt;+ keynote_speaker_name:str&lt;/div&gt;&lt;div&gt;+ catering_included:bool&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="1140" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-12" parent="RccrvTdw1B6YNDkdb1vL-10" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="1140" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-13" parent="RccrvTdw1B6YNDkdb1vL-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+__init__(self,conference_topic:str,number_of_sessions:int,keynote_speaker_name:str,catering_included:bool,Event_id:int,title:str,date:Date,start_time:time,capacity:int,venue:Venue,cancelled:bool,ticketprice:float)&lt;/div&gt;&lt;div&gt;+__str__(self) -&amp;gt; str&lt;/div&gt;&lt;div&gt;+__repr__(self) -&amp;gt; str&lt;/div&gt;&lt;div&gt;+__format__(self, format_spec: str) -&amp;gt; str&lt;/div&gt;&lt;div&gt;+__eq__(self, other: object) -&amp;gt; bool | NotImplementedType&lt;/div&gt;&lt;div&gt;+calc_finish_time(self) -&amp;gt; time&lt;/div&gt;" vertex="1">
+          <mxGeometry height="102" width="1140" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="RccrvTdw1B6YNDkdb1vL-17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="fkjfmy-i5XapG_fbMRj8-1" value="Uses">
+          <mxGeometry relative="1" x="-0.3819" y="-7" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1280" y="750" />
+            </Array>
+            <mxPoint x="1320" y="750" as="sourcePoint" />
+            <mxPoint x="1240" y="750" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
